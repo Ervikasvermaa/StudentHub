@@ -1,0 +1,1 @@
+import {cloud} from '../services/students.js';export function header(){return `<header><button id="menu" aria-label="Toggle navigation">☰</button><span>Workspace / Academic administration</span><div class="header-right"><span class="status"><i></i>${cloud?'Cloud API configured':'Local storage mode'}</span><a href="#myprofile" class="avatar">AD</a></div></header>`;}

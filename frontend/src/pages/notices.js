@@ -1,0 +1,2 @@
+import {read} from '../services/academic.js';import {heading,form,field,table} from './academic-common.js';
+export function notices(){return heading('Notices','Publish and manage campus announcements.')+form('notices',field('title','Title')+field('message','Announcement')+field('date','Publish date','date'),'Publish notice')+table('notices',read('notices'),[['date','Date'],['title','Title'],['message','Announcement']]);}

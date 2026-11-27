@@ -1,0 +1,2 @@
+import {read} from '../services/academic.js';import {heading,form,field,select,table} from './academic-common.js';
+export function calendar(){return heading('Academic Calendar','Organize upcoming academic dates and events.')+form('calendar',field('title','Event title')+field('date','Event date','date')+select('type','Category',[['Exam','Exam'],['Holiday','Holiday'],['Event','Event'],['Deadline','Deadline']]),'Add event')+table('calendar',read('calendar').sort((a,b)=>a.date.localeCompare(b.date)),[['date','Date'],['title','Event'],['type','Category']]);}

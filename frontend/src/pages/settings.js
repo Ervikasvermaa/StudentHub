@@ -1,0 +1,1 @@
+export function settings(){return `<h1>Workspace settings</h1><section class="panel"><h2>Appearance</h2><p class="muted">Choose your preferred theme.</p><div class="themes">${['light','dark','teal','rose'].map(t=>`<button data-theme-choice="${t}">${t}</button>`).join('')}</div></section>`;}

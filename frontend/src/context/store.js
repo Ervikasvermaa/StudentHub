@@ -1,0 +1,1 @@
+export const state={rows:[],query:'',course:'',semester:'',edit:null};

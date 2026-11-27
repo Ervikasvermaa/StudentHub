@@ -1,0 +1,1 @@
+export const seed = Array.from({length:18},(_,i)=>({roll:`SH${2026001+i}`,name:['Aarav Sharma','Diya Singh','Kabir Mehta','Ananya Rao','Ishaan Gupta','Meera Patel'][i%6]+(i>=6?' '+(i+1):''),email:`student${i+1}@example.com`,course:['B.Tech','BCA','MBA'][i%3],branch:['Computer Science','Information Technology','Management'][i%3],semester:i%8+1}));

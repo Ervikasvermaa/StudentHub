@@ -1,0 +1,2 @@
+import {read} from '../services/academic.js';import {heading,form,field,select,student,table} from './academic-common.js';
+export function attendance(s){return heading('Attendance','Track daily student participation.')+form('attendance',student(s)+field('date','Date','date')+select('status','Status',[['Present','Present'],['Absent','Absent'],['Late','Late']]),'Save attendance')+table('attendance',read('attendance'),[['roll','Roll number'],['date','Date'],['status','Status']]);}

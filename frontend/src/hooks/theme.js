@@ -1,0 +1,1 @@
+export function theme(value=localStorage.getItem('hub-theme')||'light'){document.documentElement.dataset.theme=value;localStorage.setItem('hub-theme',value);}

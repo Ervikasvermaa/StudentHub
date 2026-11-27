@@ -1,0 +1,7 @@
+import {esc} from '../utils/html.js';
+export const field=(name,label,type='text',extra='')=>`<label>${label}<input name="${name}" type="${type}" required ${extra}></label>`;
+export const select=(name,label,options)=>`<label>${label}<select name="${name}" required><option value="">Select ${label.toLowerCase()}</option>${options.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>`;
+export const student=s=>select('roll','Student',s.rows.map(r=>[r.roll,r.name+' · '+r.roll]));
+export const heading=(title,desc)=>`<h1>${title}</h1><p class="muted">${desc}</p>`;
+export const form=(key,fields,button)=>`<section class="panel academic-form"><form data-academic="${key}"><div class="formgrid">${fields}</div><button class="primary">${button}</button></form></section>`;
+export function table(key,rows,cols,actions=true){return `<section class="panel academic-table"><div class="sectionhead"><h2>Records <span class="tag">${rows.length}</span></h2><button data-academic-export="${key}">Download CSV</button></div><div class="tablewrap"><table><thead><tr>${cols.map(([k,t])=>`<th>${t}</th>`).join('')}${actions?'<th>Action</th>':''}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(([k])=>`<td>${esc(r[k])}</td>`).join('')}${actions?`<td><button class="danger" data-academic-delete="${key}" data-record="${esc(r.id)}">Remove</button></td>`:''}</tr>`).join('')||`<tr><td colspan="${cols.length+Number(actions)}">No records yet.</td></tr>`}</tbody></table></div></section>`;}

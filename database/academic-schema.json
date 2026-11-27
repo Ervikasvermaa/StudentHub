@@ -1,0 +1,16 @@
+{
+  "TableName": "StudentHubAcademic",
+  "AttributeDefinitions": [
+    {
+      "AttributeName": "module",
+      "AttributeType": "S"
+    }
+  ],
+  "KeySchema": [
+    {
+      "AttributeName": "module",
+      "KeyType": "HASH"
+    }
+  ],
+  "BillingMode": "PAY_PER_REQUEST"
+}

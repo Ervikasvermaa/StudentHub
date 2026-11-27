@@ -1,0 +1,2 @@
+import {read} from '../services/academic.js';import {heading,form,field,student,table} from './academic-common.js';
+export function exams(s){return heading('Examinations','Record assessment marks and maximum scores.')+form('exams',student(s)+field('subject','Subject')+field('exam','Exam name')+field('marks','Marks obtained','number','min="0" step="1"')+field('maximum','Maximum marks','number','min="1" step="1"'),'Save marks')+table('exams',read('exams'),[['roll','Roll number'],['subject','Subject'],['exam','Exam'],['marks','Marks'],['maximum','Maximum']]);}
